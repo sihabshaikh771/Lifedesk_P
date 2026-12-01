@@ -1,5 +1,6 @@
 # LifeDesk — Backend Technical Report
 
+**Program:** B.Tech AIML • Semester 3  
 **Project:** LifeDesk (Personal Management System — Integrated Semester Project: FSD-1, DBMS & EDA/DV)  
 **Backend Stack:** Supabase (PostgreSQL, PostgREST, GoTrue Auth, Supabase Storage) + `@supabase/supabase-js` (`^2.49.1`)  
 **Date:** December 1, 2026
