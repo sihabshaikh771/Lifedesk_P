@@ -137,10 +137,17 @@ export function openExpenseModal(item = null) {
   clearFormError(form);
   form.reset();
 
+  const amountInput = document.getElementById('expense-amount');
+  if (amountInput) {
+    amountInput.step = '1';
+  }
+
   if (item) {
     title.textContent = 'Edit Record';
     document.getElementById('expense-id').value = item.expense_id || item.id || '';
-    document.getElementById('expense-amount').value = item.amount;
+    if (amountInput) {
+      amountInput.value = item.amount !== null && item.amount !== undefined ? String(item.amount) : '';
+    }
     document.getElementById('expense-type').value = item.type || 'Expense';
     document.getElementById('expense-category').value = item.category || 'Other';
     document.getElementById('expense-date').value = item.expense_date || '';
@@ -149,6 +156,9 @@ export function openExpenseModal(item = null) {
   } else {
     title.textContent = 'Add Expense / Income';
     document.getElementById('expense-id').value = '';
+    if (amountInput) {
+      amountInput.value = '';
+    }
     document.getElementById('expense-type').value = 'Expense';
     document.getElementById('expense-payment-mode').value = 'UPI';
     document.getElementById('expense-date').value = new Date().toISOString().split('T')[0];
@@ -263,7 +273,8 @@ export function setupExpensesUI() {
         note: document.getElementById('expense-note').value.trim()
       };
 
-      if (!formData.amount || parseFloat(formData.amount) <= 0) {
+      const parsedAmount = parseFloat(formData.amount);
+      if (!formData.amount || !Number.isFinite(parsedAmount) || parsedAmount <= 0) {
         showFormError(form, 'Please enter a valid amount greater than 0.');
         return;
       }
