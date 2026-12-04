@@ -71,6 +71,7 @@ The project satisfies all requirements for an **Integrated Engineering Semester 
 | **Sihab Shaikh** | `SCFU425037` | Frontend & EDADV | Core frontend structure/modules and Exploratory Data Analysis & Visualization (EDADV) lab and analytics charts |
 | **Sagar Chityal** | `SCFU425049` | Frontend Contribution | Redesigned landing/auth screen, Bento-grid Dashboard Overview, Profile page, Team page, EDA Lab UI polish, and Vercel frontend setup |
 | **MD Razi Attar** | `SCFU425051` | Backend, DBMS & Frontend | PostgreSQL/Supabase 3NF database design, Row Level Security (RLS) policies, backend data flow, and supporting frontend work |
+| **Pushkar Gajjam** | `SCFU425063` | Planning & Frontend / EDADV | Planning of the project and supporting frontend development and EDADV-related work |
 
 ---
 
