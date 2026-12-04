@@ -1,6 +1,7 @@
 /**
  * LifeDesk - View Router
  * Handles navigation between modules without full page reloads
+ * and manages collapsible mobile sidebar drawer state.
  */
 import { setInteractiveHeadingText } from './utils/textRepel.js';
 
@@ -11,12 +12,35 @@ export function onViewChange(callback) {
   viewListeners.push(callback);
 }
 
+function setMobileSidebarState(isOpen) {
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  const mobileBtn = document.getElementById('mobile-menu-toggle');
+
+  if (!sidebar) return;
+
+  sidebar.classList.toggle('open', isOpen);
+  if (backdrop) backdrop.classList.toggle('active', isOpen);
+  document.body.classList.toggle('sidebar-open', isOpen);
+
+  if (mobileBtn) {
+    mobileBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    mobileBtn.classList.toggle('is-active', isOpen);
+  }
+}
+
+export function closeMobileSidebar() {
+  setMobileSidebarState(false);
+}
+
+export function openMobileSidebar() {
+  setMobileSidebarState(true);
+}
+
 export function navigateTo(viewName) {
   const views = document.querySelectorAll('.view-section');
   const navLinks = document.querySelectorAll('.sidebar-nav .nav-link');
   const pageTitle = document.getElementById('current-page-title');
-  const sidebar = document.getElementById('sidebar');
-  const backdrop = document.getElementById('sidebar-backdrop');
 
   let targetView = document.getElementById(`view-${viewName}`);
   if (!targetView) {
@@ -34,8 +58,10 @@ export function navigateTo(viewName) {
   navLinks.forEach(link => {
     if (link.dataset.view === viewName) {
       link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
     } else {
       link.classList.remove('active');
+      link.removeAttribute('aria-current');
     }
   });
 
@@ -57,10 +83,12 @@ export function navigateTo(viewName) {
     setInteractiveHeadingText(pageTitle, titles[viewName] || 'LifeDesk');
   }
 
-  // Close mobile sidebar if open
-  if (sidebar && sidebar.classList.contains('open')) {
-    sidebar.classList.remove('open');
-    if (backdrop) backdrop.classList.remove('active');
+  // Automatically close mobile sidebar after selecting a navigation item
+  closeMobileSidebar();
+
+  // Scroll back to top smoothly on mobile view switches
+  if (window.innerWidth <= 960) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   activeView = viewName;
@@ -80,9 +108,11 @@ export function getCurrentView() {
 }
 
 export function setupRouter() {
-  // Bind click on sidebar nav links
+  // Bind click on sidebar nav links (auto-closes sidebar via navigateTo)
   const navLinks = document.querySelectorAll('[data-view]');
   navLinks.forEach(link => {
+    link.setAttribute('role', 'button');
+    link.setAttribute('tabindex', '0');
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const view = link.dataset.view;
@@ -90,24 +120,49 @@ export function setupRouter() {
         navigateTo(view);
       }
     });
+    link.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const view = link.dataset.view;
+        if (view) {
+          navigateTo(view);
+        }
+      }
+    });
   });
 
   // Mobile menu button toggle
   const mobileBtn = document.getElementById('mobile-menu-toggle');
+  const mobileCloseBtn = document.getElementById('mobile-sidebar-close');
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('sidebar-backdrop');
 
   if (mobileBtn && sidebar) {
     mobileBtn.addEventListener('click', () => {
-      sidebar.classList.toggle('open');
-      if (backdrop) backdrop.classList.toggle('active');
+      const willOpen = !sidebar.classList.contains('open');
+      setMobileSidebarState(willOpen);
     });
   }
 
-  if (backdrop && sidebar) {
-    backdrop.addEventListener('click', () => {
-      sidebar.classList.remove('open');
-      backdrop.classList.remove('active');
-    });
+  if (mobileCloseBtn) {
+    mobileCloseBtn.addEventListener('click', closeMobileSidebar);
   }
+
+  if (backdrop) {
+    backdrop.addEventListener('click', closeMobileSidebar);
+  }
+
+  // Close drawer with Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar?.classList.contains('open')) {
+      closeMobileSidebar();
+    }
+  });
+
+  // Reset mobile drawer state when resizing to desktop width
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 960 && sidebar?.classList.contains('open')) {
+      closeMobileSidebar();
+    }
+  });
 }
