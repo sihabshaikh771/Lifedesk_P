@@ -898,253 +898,378 @@
 
         <!-- EDA LAB VIEW (Data Analytics & Exploratory Data Analysis) -->
         <section id="view-eda" class="view-section">
-          <!-- Colorful Gradient Hero Header & Action Toolbar -->
+          <!-- Premium Hero Landing Header & Action Toolbar -->
           <div class="eda-hero-card">
             <div class="eda-hero-grid-bg" aria-hidden="true"></div>
             <div class="eda-hero-inner">
               <div class="eda-hero-left">
+                <div class="eda-hero-eyebrow">
+                  <span class="eda-live-dot" aria-hidden="true"></span>
+                  <span>LifeDesk Analytics Studio &bull; Exploratory Data Analysis</span>
+                </div>
                 <div class="eda-hero-title-row">
                   <span class="eda-flask-badge" aria-hidden="true">🔬</span>
                   <h2 class="eda-hero-title" data-text-repel data-repel-mode="repel" data-repel-radius="115" data-repel-strength="24" data-repel-stiffness="180" data-repel-damping="14" data-repel-mass="0.4">LifeDesk Exploratory Data Analysis (EDA) Lab</h2>
                 </div>
-                <p class="eda-hero-subtitle">
-                  Interactive data science studio evaluating <strong>1,100 synthetic personal finance records</strong>—combining automated data quality audits, parametric statistics, and live Chart.js visual insights.
+                <p id="eda-hero-subtitle" class="eda-hero-subtitle">
+                  Interactive personal finance analytics workspace—automatically computing data quality diagnostics, descriptive statistics, and Chart.js insights directly from your loaded dataset.
                 </p>
                 <div class="eda-domain-pills">
-                  <span class="eda-domain-pill pill-indigo">DBMS 3NF Entity Model</span>
-                  <span class="eda-domain-pill pill-emerald">Automated Data Cleaning</span>
-                  <span class="eda-domain-pill pill-violet">Parametric Stats</span>
+                  <span id="eda-source-badge" class="eda-domain-pill eda-pill-source">Dataset: Loading...</span>
+                  <span class="eda-domain-pill pill-indigo">3NF Relational Schema</span>
+                  <span class="eda-domain-pill pill-emerald">Live Quality Audit</span>
+                  <span class="eda-domain-pill pill-violet">Dynamic Statistics</span>
                   <span class="eda-domain-pill pill-cyan">Chart.js Visuals</span>
                 </div>
               </div>
 
               <div class="eda-hero-actions">
-                <button id="btn-eda-simulate-clean" type="button" class="btn btn-sm eda-btn-audit" title="Run non-destructive audit test">
+                <button id="btn-eda-simulate-clean" type="button" class="btn btn-sm eda-btn-audit" title="Run non-destructive data quality audit">
                   <span>✨ Run Cleaning Audit</span>
                 </button>
-                <button id="btn-eda-download-csv" type="button" class="btn btn-sm eda-btn-download" title="Download synthetic dataset as CSV">
+                <button id="btn-eda-download-csv" type="button" class="btn btn-sm eda-btn-download" title="Download active dataset as CSV">
                   <span>⬇️ Download CSV</span>
                 </button>
-                <label id="eda-upload-dropzone" class="btn btn-sm eda-btn-upload" title="Upload custom CSV for client-side evaluation">
+                <label id="eda-upload-dropzone" class="btn btn-sm eda-btn-upload" title="Upload or drop a custom CSV for client-side analysis">
                   <span>📂 Upload Custom CSV</span>
                   <input type="file" id="eda-csv-upload-input" accept=".csv" class="hidden" />
                 </label>
-                <span id="eda-audit-live-badge" class="eda-audit-live-badge hidden">✓ Audit Passed</span>
+                <button id="btn-eda-reset-dataset" type="button" class="btn btn-sm eda-btn-reset hidden" title="Restore built-in LifeDesk dataset">
+                  <span>↺ Default Dataset</span>
+                </button>
+                <span id="eda-audit-live-badge" class="eda-audit-live-badge hidden">✓ Audited</span>
               </div>
             </div>
           </div>
 
-          <!-- Color-Coded KPI Summary Cards -->
-          <div class="eda-kpi-grid">
-            <div class="eda-kpi-card kpi-theme-indigo">
-              <div class="eda-kpi-head">
-                <span class="eda-kpi-label">Total Analyzed Records</span>
-                <span class="eda-kpi-icon icon-theme-indigo">🔢</span>
-              </div>
-              <div id="eda-total-rows" class="eda-kpi-value tabular-nums">1,100</div>
-              <div class="eda-kpi-caption">Synthetic 3NF finance entries</div>
-            </div>
-
-            <div class="eda-kpi-card kpi-theme-violet">
-              <div class="eda-kpi-head">
-                <span class="eda-kpi-label">Feature Columns</span>
-                <span class="eda-kpi-icon icon-theme-violet">📐</span>
-              </div>
-              <div id="eda-total-cols" class="eda-kpi-value tabular-nums">40</div>
-              <div class="eda-kpi-caption">Categorical &amp; numerical attributes</div>
-            </div>
-
-            <div class="eda-kpi-card kpi-theme-emerald">
-              <div class="eda-kpi-head">
-                <span class="eda-kpi-label">Sample Total Spend</span>
-                <span class="eda-kpi-icon icon-theme-emerald">💳</span>
-              </div>
-              <div id="eda-total-spend" class="eda-kpi-value tabular-nums">₹0.00</div>
-              <div class="eda-kpi-caption">Cumulative dataset expenditure</div>
-            </div>
-
-            <div class="eda-kpi-card kpi-theme-amber">
-              <div class="eda-kpi-head">
-                <span class="eda-kpi-label">Dataset Time Horizon</span>
-                <span class="eda-kpi-icon icon-theme-amber">📅</span>
-              </div>
-              <div id="eda-date-range" class="eda-kpi-value eda-kpi-date tabular-nums">2025-10-01 to 2026-10-19</div>
-              <div id="eda-date-span-caption" class="eda-kpi-caption">Historical transaction span</div>
-            </div>
-          </div>
-
-          <!-- Section 1: Data Cleaning & Integrity Summary -->
-          <div class="card eda-section-card eda-accent-emerald">
-            <div class="card-header eda-card-header">
+          <!-- Loading State -->
+          <div id="eda-loading-state" class="card eda-state-card hidden" role="status" aria-live="polite">
+            <div class="eda-state-inner">
+              <div class="eda-loading-spinner" aria-hidden="true"></div>
               <div>
-                <h3 class="card-title">1. Data Quality &amp; Cleaning Audit Summary</h3>
-                <p class="eda-card-sub">Automated integrity verification across primary keys, missingness, and currency constraints</p>
-              </div>
-              <span class="badge badge-success">Pipeline Ready</span>
-            </div>
-            <div class="card-body">
-              <div id="eda-cleaning-summary">
-                <!-- Dynamically populated by edaLab.js -->
+                <h3 class="eda-state-title">Loading &amp; Profiling Dataset...</h3>
+                <p class="eda-state-text">Parsing CSV records, scanning for missing values and duplicates, and computing live statistics.</p>
               </div>
             </div>
           </div>
 
-          <!-- Section 2: Parametric Descriptive Statistics Table -->
-          <div class="card eda-section-card eda-accent-indigo">
-            <div class="card-header eda-card-header">
-              <div>
-                <h3 class="card-title">2. Parametric Descriptive Statistics</h3>
-                <p class="eda-card-sub">Tip: When <strong>Mean (&mu;) &gt; Median (Q2)</strong>, the distribution is right-skewed—high-value outliers pull the average upward.</p>
+          <!-- Error State -->
+          <div id="eda-error-state" class="card eda-state-card eda-state-error hidden" role="alert">
+            <div class="eda-state-inner">
+              <div class="eda-state-icon" aria-hidden="true">⚠️</div>
+              <div style="flex: 1; min-width: 0;">
+                <h3 class="eda-state-title">Unable to Load EDA Dataset</h3>
+                <p id="eda-error-message" class="eda-state-text">An unexpected error occurred while reading the dataset.</p>
               </div>
-            </div>
-            <div class="table-responsive">
-              <table class="data-table eda-stats-table">
-                <thead>
-                  <tr>
-                    <th>Variable (Feature)</th>
-                    <th>Count (N)</th>
-                    <th>Mean (&mu;)</th>
-                    <th>Median (Q2)</th>
-                    <th>Std Dev (&sigma;)</th>
-                    <th>Min</th>
-                    <th>Max</th>
-                  </tr>
-                </thead>
-                <tbody id="eda-stats-tbody">
-                  <!-- Dynamically populated by edaLab.js -->
-                </tbody>
-              </table>
+              <button id="btn-eda-retry-load" type="button" class="btn btn-sm btn-primary">Retry Load</button>
             </div>
           </div>
 
-          <!-- Section 3: Interactive Exploratory Visualizations -->
-          <div class="eda-section-heading">
-            <h3 class="card-title" style="font-size: 1.15rem;">3. Interactive Exploratory Visualizations</h3>
-            <span class="eda-section-tag">Live Chart.js Studio</span>
-          </div>
-
-          <div class="charts-grid eda-charts-grid">
-            <div class="card eda-section-card eda-accent-indigo chart-card">
-              <div class="card-header eda-card-header">
-                <h3 class="card-title">Monthly Expenditure Trend</h3>
-                <span class="badge badge-info">Gradient Trend</span>
-              </div>
-              <div class="card-body eda-chart-body">
-                <div class="chart-canvas-container">
-                  <canvas id="eda-chart-monthly"></canvas>
+          <!-- Main EDA Workspace Content -->
+          <div id="eda-workspace-content">
+            <!-- Dataset Overview KPI Cards (Dynamically Computed) -->
+            <div class="eda-kpi-grid eda-kpi-grid-6">
+              <div class="eda-kpi-card kpi-theme-indigo">
+                <div class="eda-kpi-head">
+                  <span class="eda-kpi-label">Total Records</span>
+                  <span class="eda-kpi-icon icon-theme-indigo">🔢</span>
                 </div>
-                <p id="eda-takeaway-monthly" class="eda-chart-takeaway">Loading monthly trend insight...</p>
+                <div id="eda-total-rows" class="eda-kpi-value tabular-nums">—</div>
+                <div id="eda-rows-caption" class="eda-kpi-caption">Active records in view</div>
+              </div>
+
+              <div class="eda-kpi-card kpi-theme-violet">
+                <div class="eda-kpi-head">
+                  <span class="eda-kpi-label">Attributes (Columns)</span>
+                  <span class="eda-kpi-icon icon-theme-violet">📐</span>
+                </div>
+                <div id="eda-total-cols" class="eda-kpi-value tabular-nums">—</div>
+                <div id="eda-cols-caption" class="eda-kpi-caption">Numeric &amp; categorical fields</div>
+              </div>
+
+              <div class="eda-kpi-card kpi-theme-sky">
+                <div class="eda-kpi-head">
+                  <span class="eda-kpi-label">Missing Values</span>
+                  <span class="eda-kpi-icon icon-theme-sky">🧩</span>
+                </div>
+                <div id="eda-missing-values" class="eda-kpi-value tabular-nums">—</div>
+                <div id="eda-completeness-caption" class="eda-kpi-caption">Cell completeness check</div>
+              </div>
+
+              <div class="eda-kpi-card kpi-theme-rose">
+                <div class="eda-kpi-head">
+                  <span class="eda-kpi-label">Duplicate Records</span>
+                  <span class="eda-kpi-icon icon-theme-rose">🧬</span>
+                </div>
+                <div id="eda-duplicate-records" class="eda-kpi-value tabular-nums">—</div>
+                <div id="eda-duplicates-caption" class="eda-kpi-caption">Exact row &amp; key check</div>
+              </div>
+
+              <div class="eda-kpi-card kpi-theme-emerald">
+                <div class="eda-kpi-head">
+                  <span class="eda-kpi-label">Cumulative Spend</span>
+                  <span class="eda-kpi-icon icon-theme-emerald">💳</span>
+                </div>
+                <div id="eda-total-spend" class="eda-kpi-value tabular-nums">—</div>
+                <div id="eda-avg-spend-caption" class="eda-kpi-caption">Average per transaction</div>
+              </div>
+
+              <div class="eda-kpi-card kpi-theme-amber">
+                <div class="eda-kpi-head">
+                  <span class="eda-kpi-label">Time Horizon</span>
+                  <span class="eda-kpi-icon icon-theme-amber">📅</span>
+                </div>
+                <div id="eda-date-range" class="eda-kpi-value eda-kpi-date tabular-nums">—</div>
+                <div id="eda-date-span-caption" class="eda-kpi-caption">Historical transaction span</div>
               </div>
             </div>
 
-            <div class="card eda-section-card eda-accent-violet chart-card">
-              <div class="card-header eda-card-header">
-                <h3 class="card-title">Spending by Category Distribution</h3>
-                <span class="badge badge-neutral">Category Share</span>
-              </div>
-              <div class="card-body eda-chart-body">
-                <div class="chart-canvas-container">
-                  <canvas id="eda-chart-category"></canvas>
+            <!-- Section 1: Dataset Source & Description + Data Cleaning Workflow -->
+            <div class="eda-intro-grid">
+              <div class="card eda-section-card eda-accent-indigo">
+                <div class="card-header eda-card-header">
+                  <div>
+                    <h3 class="card-title">1. Dataset Source &amp; Description</h3>
+                    <p class="eda-card-sub">Schema scope, entity coverage, and active data source provenance</p>
+                  </div>
+                  <span class="badge badge-info">Provenance</span>
                 </div>
-                <p id="eda-takeaway-category" class="eda-chart-takeaway">Loading category insight...</p>
-              </div>
-            </div>
-
-            <div class="card eda-section-card eda-accent-cyan chart-card">
-              <div class="card-header eda-card-header">
-                <h3 class="card-title">Payment Mode Share</h3>
-                <span class="badge badge-info">Channel Adoption</span>
-              </div>
-              <div class="card-body eda-chart-body">
-                <div class="chart-canvas-container">
-                  <canvas id="eda-chart-payment"></canvas>
-                </div>
-                <p id="eda-takeaway-payment" class="eda-chart-takeaway">Loading payment channel insight...</p>
-              </div>
-            </div>
-
-            <!-- Wide 2-Column Need Classification + 50/30/20 Health Breakdown -->
-            <div class="card eda-section-card eda-accent-emerald eda-wide-feature-card">
-              <div class="card-header eda-card-header">
-                <div>
-                  <h3 class="card-title">Need Classification (Essential vs. Non-Essential)</h3>
-                  <p class="eda-card-sub">50/30/20 budget allocation benchmark &amp; capital split</p>
-                </div>
-                <span class="badge badge-success">Financial Health</span>
-              </div>
-              <div class="card-body eda-need-split">
-                <div class="eda-need-chart-col">
-                  <div class="chart-canvas-container" style="min-height: 250px;">
-                    <canvas id="eda-chart-need"></canvas>
+                <div class="card-body">
+                  <div id="eda-dataset-source-panel">
+                    <!-- Dynamically populated by edaLab.js -->
                   </div>
                 </div>
-                <div id="eda-need-health-panel" class="eda-need-health-col">
-                  <!-- Dynamically populated by edaLab.js -->
+              </div>
+
+              <div class="card eda-section-card eda-accent-emerald">
+                <div class="card-header eda-card-header">
+                  <div>
+                    <h3 class="card-title">2. Data Cleaning &amp; Quality Workflow</h3>
+                    <p class="eda-card-sub">Real-time non-destructive audit across missingness, duplicates, types, and IQR outliers</p>
+                  </div>
+                  <span id="eda-quality-status-badge" class="badge badge-success">Scanning...</span>
+                </div>
+                <div class="card-body">
+                  <div id="eda-cleaning-summary">
+                    <!-- Dynamically populated by edaLab.js -->
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Section 4 & 5: Feature Engineering & Academic Insights -->
-          <div class="dashboard-split" style="margin-bottom: 1.5rem;">
-            <div class="card eda-section-card">
+            <!-- Section 3: Parametric Descriptive Statistics Table -->
+            <div class="card eda-section-card eda-accent-indigo">
               <div class="card-header eda-card-header">
-                <h3 class="card-title">4. Feature Engineering Methodology</h3>
+                <div>
+                  <h3 class="card-title">3. Descriptive Statistics</h3>
+                  <p class="eda-card-sub">Computed dynamically from active records. When <strong>Mean (&mu;) &gt; Median (Q2)</strong>, high-value transactions create right-skewness.</p>
+                </div>
+                <span id="eda-stats-col-badge" class="badge badge-neutral">0 Numeric Metrics</span>
               </div>
-              <div class="card-body">
-                <div id="eda-feature-engineering">
-                  <!-- Dynamically populated by edaLab.js -->
+              <div class="table-responsive">
+                <table class="data-table eda-stats-table">
+                  <thead>
+                    <tr>
+                      <th>Variable (Attribute)</th>
+                      <th>Count (N)</th>
+                      <th>Missing</th>
+                      <th>Mean (&mu;)</th>
+                      <th>Median (Q2)</th>
+                      <th>Std Dev (&sigma;)</th>
+                      <th>Min</th>
+                      <th>Max</th>
+                    </tr>
+                  </thead>
+                  <tbody id="eda-stats-tbody">
+                    <!-- Dynamically populated by edaLab.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Section 4: Interactive Exploratory Visualizations -->
+            <div class="eda-section-heading">
+              <div>
+                <h3 class="card-title" style="font-size: 1.15rem;">4. Interactive Exploratory Visualizations</h3>
+                <p class="eda-card-sub">Hover data points for exact values; all plots and insights update dynamically with search &amp; filters</p>
+              </div>
+              <span class="eda-section-tag">Live Chart.js Studio</span>
+            </div>
+
+            <div class="charts-grid eda-charts-grid">
+              <div class="card eda-section-card eda-accent-indigo chart-card">
+                <div class="card-header eda-card-header">
+                  <div>
+                    <h3 class="card-title">Monthly Expenditure Trend</h3>
+                    <p class="eda-card-sub">Chronological monthly spend trajectory</p>
+                  </div>
+                  <span class="badge badge-info">Time Series</span>
+                </div>
+                <div class="card-body eda-chart-body">
+                  <div class="chart-canvas-container">
+                    <canvas id="eda-chart-monthly"></canvas>
+                  </div>
+                  <p id="eda-takeaway-monthly" class="eda-chart-takeaway">Computing monthly trend insight...</p>
+                </div>
+              </div>
+
+              <div class="card eda-section-card eda-accent-violet chart-card">
+                <div class="card-header eda-card-header">
+                  <div>
+                    <h3 class="card-title">Spending by Category</h3>
+                    <p class="eda-card-sub">Share of capital across expense categories</p>
+                  </div>
+                  <span class="badge badge-neutral">Distribution</span>
+                </div>
+                <div class="card-body eda-chart-body">
+                  <div class="chart-canvas-container">
+                    <canvas id="eda-chart-category"></canvas>
+                  </div>
+                  <p id="eda-takeaway-category" class="eda-chart-takeaway">Computing category insight...</p>
+                </div>
+              </div>
+
+              <div class="card eda-section-card eda-accent-cyan chart-card">
+                <div class="card-header eda-card-header">
+                  <div>
+                    <h3 class="card-title">Payment Mode Share</h3>
+                    <p class="eda-card-sub">Transaction volume by payment channel</p>
+                  </div>
+                  <span class="badge badge-info">Channel Adoption</span>
+                </div>
+                <div class="card-body eda-chart-body">
+                  <div class="chart-canvas-container">
+                    <canvas id="eda-chart-payment"></canvas>
+                  </div>
+                  <p id="eda-takeaway-payment" class="eda-chart-takeaway">Computing payment channel insight...</p>
+                </div>
+              </div>
+
+              <!-- Need Classification Chart + 50/30/20 Health Breakdown -->
+              <div class="card eda-section-card eda-accent-emerald eda-wide-feature-card">
+                <div class="card-header eda-card-header">
+                  <div>
+                    <h3 class="card-title">Need Classification (Essential vs. Non-Essential)</h3>
+                    <p class="eda-card-sub">Budget allocation benchmark comparing essential commitments against discretionary outflow</p>
+                  </div>
+                  <span class="badge badge-success">Need Split</span>
+                </div>
+                <div class="card-body eda-chart-body">
+                  <div class="eda-need-split">
+                    <div class="eda-need-chart-col">
+                      <div class="chart-canvas-container" style="min-height: 250px;">
+                        <canvas id="eda-chart-need"></canvas>
+                      </div>
+                    </div>
+                    <div id="eda-need-health-panel" class="eda-need-health-col">
+                      <!-- Dynamically populated by edaLab.js -->
+                    </div>
+                  </div>
+                  <p id="eda-takeaway-need" class="eda-chart-takeaway">Computing need classification insight...</p>
                 </div>
               </div>
             </div>
 
-            <div class="card eda-section-card">
-              <div class="card-header eda-card-header">
-                <h3 class="card-title">5. Core Academic Insights</h3>
+            <!-- Section 5 & 6: Feature Engineering & Dynamic Insights -->
+            <div class="dashboard-split" style="margin-bottom: 1.5rem;">
+              <div class="card eda-section-card">
+                <div class="card-header eda-card-header">
+                  <div>
+                    <h3 class="card-title">5. Feature Engineering &amp; Schema Signals</h3>
+                    <p class="eda-card-sub">Derived attributes detected in the active dataset</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div id="eda-feature-engineering">
+                    <!-- Dynamically populated by edaLab.js -->
+                  </div>
+                </div>
               </div>
-              <div class="card-body">
-                <div id="eda-insights-container">
-                  <!-- Dynamically populated by edaLab.js -->
+
+              <div class="card eda-section-card">
+                <div class="card-header eda-card-header">
+                  <div>
+                    <h3 class="card-title">6. Key Analytical Findings</h3>
+                    <p class="eda-card-sub">Automated highlights calculated from filtered records</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div id="eda-insights-container">
+                    <!-- Dynamically populated by edaLab.js -->
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Section 6: Searchable Paginated Dataset Records -->
-          <div class="card eda-section-card">
-            <div class="card-header eda-card-header flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
-              <h3 class="card-title">6. Dataset Browser &amp; Record Inspection</h3>
-              <div class="flex items-center gap-2" style="flex-wrap: wrap;">
-                <input type="text" id="eda-search" class="form-control" placeholder="Search description, merchant, mode..." style="max-width: 250px;" />
-                <select id="eda-filter-category" class="form-control" style="max-width: 180px;">
-                  <option value="all">All Categories</option>
-                </select>
+            <!-- Section 7: Improved Dataset Preview Table -->
+            <div class="card eda-section-card eda-accent-indigo">
+              <div class="card-header eda-card-header eda-browser-header">
+                <div>
+                  <div class="dash-header-with-badge">
+                    <h3 class="card-title">7. Dataset Preview &amp; Record Explorer</h3>
+                    <span id="eda-browser-count-badge" class="dash-count-badge">0 Records</span>
+                  </div>
+                  <p class="eda-card-sub">Search across descriptions, merchants, IDs, or cities and filter by category, need tier, or payment mode</p>
+                </div>
               </div>
-            </div>
-            <div class="table-responsive">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Record ID</th>
-                    <th>Date</th>
-                    <th>Category</th>
-                    <th>Description</th>
-                    <th>Mode</th>
-                    <th class="text-right">Amount (₹)</th>
-                    <th>Need Tier</th>
-                  </tr>
-                </thead>
-                <tbody id="eda-table-body">
-                  <!-- Dynamically populated by edaLab.js -->
-                </tbody>
-              </table>
-            </div>
-            <div class="card-body flex items-center justify-between" style="border-top: 1px solid var(--border-color); padding: 0.85rem 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
-              <span id="eda-showing-count" class="text-muted" style="font-size: 0.85rem;">Showing records...</span>
-              <div class="flex items-center gap-2">
-                <button id="eda-prev-page" class="btn btn-sm btn-secondary">◀ Prev</button>
-                <span id="eda-page-info" class="font-semibold" style="font-size: 0.85rem;">Page 1 of 1</span>
-                <button id="eda-next-page" class="btn btn-sm btn-secondary">Next ▶</button>
+
+              <div class="eda-browser-toolbar">
+                <div class="search-input-wrap eda-browser-search">
+                  <span class="search-icon" aria-hidden="true">🔍</span>
+                  <input type="text" id="eda-search" class="form-control" placeholder="Search ID, description, merchant, city..." aria-label="Search EDA dataset records" />
+                </div>
+                <div class="eda-browser-filters">
+                  <select id="eda-filter-category" class="form-control" aria-label="Filter by category">
+                    <option value="all">All Categories</option>
+                  </select>
+                  <select id="eda-filter-need" class="form-control" aria-label="Filter by need tier">
+                    <option value="all">All Need Tiers</option>
+                  </select>
+                  <select id="eda-filter-mode" class="form-control" aria-label="Filter by payment mode">
+                    <option value="all">All Payment Modes</option>
+                  </select>
+                  <select id="eda-page-size" class="form-control" aria-label="Rows per page">
+                    <option value="12" selected>12 / page</option>
+                    <option value="25">25 / page</option>
+                    <option value="50">50 / page</option>
+                  </select>
+                  <button id="btn-eda-reset-filters" type="button" class="btn btn-sm btn-secondary">Reset Filters</button>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table eda-preview-table">
+                  <thead>
+                    <tr>
+                      <th>Record ID</th>
+                      <th>Date</th>
+                      <th>Category</th>
+                      <th>Description &amp; Merchant</th>
+                      <th>Payment Mode</th>
+                      <th class="text-right">Amount (₹)</th>
+                      <th>Need Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody id="eda-table-body">
+                    <!-- Dynamically populated by edaLab.js -->
+                  </tbody>
+                </table>
+              </div>
+
+              <div id="eda-table-empty-state" class="empty-state hidden">
+                <div class="empty-state-icon">🔎</div>
+                <div class="empty-state-title">No matching records found</div>
+                <div class="empty-state-text">Try adjusting your search keywords or resetting the category, need tier, or payment mode filters.</div>
+                <button id="btn-eda-empty-reset" type="button" class="btn btn-sm btn-primary">Clear All Filters</button>
+              </div>
+
+              <div class="eda-pagination-bar">
+                <span id="eda-showing-count" class="text-muted eda-showing-text">Showing records...</span>
+                <div class="eda-pagination-controls">
+                  <button id="eda-prev-page" type="button" class="btn btn-sm btn-secondary">◀ Prev</button>
+                  <span id="eda-page-info" class="font-semibold eda-page-badge">Page 1 of 1</span>
+                  <button id="eda-next-page" type="button" class="btn btn-sm btn-secondary">Next ▶</button>
+                </div>
               </div>
             </div>
           </div>
